@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ALERT-2026-001",
+    "source_ip": "203.0.113.50",
+    "event_type": "brute_force_attempt",
+    "description": "multiple failed SSH login attempts from external IP",
+    "timestamp": "2026-03-25T10:15:00Z"
+  },
+  {
+    "id": "ALERT-2026-002",
+    "source_ip": "198.51.100.23",
+    "event_type": "port_scan",
+    "description": "sequential port scanning detected across multiple internal hosts",
+    "timestamp": "2026-03-25T11:00:00Z"
+  },
+  {
+    "id": "ALERT-2026-003",
+    "source_ip": "10.0.0.55",
+    "event_type": "malware_detected",
+    "description": "EDR detected trojan dropper executing suspicious child processes on endpoint",
+    "timestamp": "2026-03-25T12:30:00Z"
+  },
+  {
+    "id": "ALERT-2026-004",
+    "source_ip": "10.0.0.78",
+    "event_type": "suspicious_outbound",
+    "description": "large volume of data exfiltration detected to unknown external IP over port 443",
+    "timestamp": "2026-03-25T13:45:00Z"
+  },
+  {
+    "id": "ALERT-2026-005",
+    "source_ip": "10.0.0.91",
+    "event_type": "privilege_escalation",
+    "description": "user attempted kernel exploit to gain root access on Linux server",
+    "timestamp": "2026-03-25T14:20:00Z"
+  }
+]

@@ -1,0 +1,106 @@
+================================================================================
+CYBERSECURITY INCIDENT RESPONSE PLAYBOOKS
+================================================================================
+
+================================================================================
+PLAYBOOK 1: BRUTE FORCE LOGIN ATTACK
+================================================================================
+Title: Brute Force Login Attack Response
+Description: Multiple failed login attempts targeting user accounts within a short timeframe.
+Indicators of Compromise:
+  - Multiple failed authentication attempts from single/multiple IPs
+  - Successful login after failed attempts
+  - Unusual geographic login location
+MITRE ATT&CK Tactic: Credential Access (T1110)
+Recommended Response Steps:
+  1. Isolate affected user accounts immediately
+  2. Force password reset for compromised accounts
+  3. Enable MFA on all affected accounts
+  4. Review account activity logs since first attempt
+  5. Block source IP addresses at firewall
+  6. Monitor for lateral movement
+  7. Alert user and escalate to security team
+
+================================================================================
+PLAYBOOK 2: PORT SCANNING DETECTION
+================================================================================
+Title: Port Scanning Detection Response
+Description: Unauthorized reconnaissance activity scanning network ports to identify open services.
+Indicators of Compromise:
+  - High volume of connection attempts to multiple ports
+  - Sequential port scanning pattern
+  - Source IP not in approved network ranges
+MITRE ATT&CK Tactic: Reconnaissance (T1046)
+Recommended Response Steps:
+  1. Identify source IP address and hostname
+  2. Determine if scan came from internal or external network
+  3. Block external IP at perimeter firewall immediately
+  4. If internal: isolate host and investigate for compromise
+  5. Review network segmentation policies
+  6. Check for any successful connections during scan window
+  7. Document scan details and update threat intelligence
+
+================================================================================
+PLAYBOOK 3: MALWARE DETECTED ON ENDPOINT
+================================================================================
+Title: Malware Detected on Endpoint Response
+Description: Antivirus or EDR solution detects malicious software on a corporate machine.
+Indicators of Compromise:
+  - Antivirus/EDR alert with malware signature
+  - Suspicious process execution
+  - Unauthorized file creation/modification
+MITRE ATT&CK Tactic: Execution (T1204)
+Recommended Response Steps:
+  1. Immediately isolate infected endpoint from network
+  2. Preserve forensic evidence (disk image/memory dump)
+  3. Do NOT restart the machine unnecessarily
+  4. Run full antivirus scan and remove detected malware
+  5. Review endpoint timeline for infection source
+  6. Check for lateral movement to other systems
+  7. Verify clean state before reconnecting to network
+  8. Update endpoint detection and response rules
+
+================================================================================
+PLAYBOOK 4: SUSPICIOUS OUTBOUND TRAFFIC
+================================================================================
+Title: Suspicious Outbound Traffic Response
+Description: Network monitoring detects unusual outbound connections to unknown external IPs.
+Indicators of Compromise:
+  - Large data exfiltration volumes
+  - Connection to known malicious IP/domain
+  - Abnormal outbound protocols or ports
+MITRE ATT&CK Tactic: Exfiltration (T1041)
+Recommended Response Steps:
+  1. Identify source endpoint and process responsible
+  2. Block destination IP/domain at perimeter
+  3. Isolate source machine from network
+  4. Capture network traffic for analysis
+  5. Determine what data was accessed/sent
+  6. Interview endpoint user about activity
+  7. Review endpoint logs for suspicious processes
+  8. Implement egress filtering rules to prevent recurrence
+
+================================================================================
+PLAYBOOK 5: PRIVILEGE ESCALATION ATTEMPT
+================================================================================
+Title: Privilege Escalation Attempt Response
+Description: Unauthorized attempt to elevate user privileges beyond authorized access level.
+Indicators of Compromise:
+  - sudo/runas command execution failure
+  - Kernel exploit detection
+  - UAC bypass attempts
+MITRE ATT&CK Tactic: Privilege Escalation (T1134)
+Recommended Response Steps:
+  1. Identify affected user account and source endpoint
+  2. Review privilege escalation technique used
+  3. Determine if escalation was successful
+  4. If successful: treat as full system compromise
+  5. Review process execution timeline
+  6. Check for unauthorized admin account creation
+  7. Patch identified vulnerability immediately
+  8. Enforce principle of least privilege policies
+  9. Escalate to incident commander
+
+================================================================================
+END OF PLAYBOOKS
+================================================================================
